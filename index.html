@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mahir Rashid Labib — CSE Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#08090d;
+  --surface:#0f1018;
+  --card:#13141e;
+  --card2:#181924;
+  --border:rgba(255,255,255,0.06);
+  --border2:rgba(255,255,255,0.12);
+  --gold:#c9a84c;
+  --gold2:#e8c97a;
+  --text:#eeeef5;
+  --muted:#7a7a90;
+  --faint:rgba(201,168,76,0.07);
+  --faint2:rgba(201,168,76,0.13);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.1rem 6vw;
+  background:rgba(8,9,13,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.35rem;color:var(--text);text-decoration:none;letter-spacing:-0.01em}
+.logo em{color:var(--gold);font-style:normal}
+nav ul{list-style:none;display:flex;gap:2.2rem}
+nav ul a{color:var(--muted);text-decoration:none;font-size:0.82rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;transition:color 0.2s}
+nav ul a:hover{color:var(--text)}
+
+#hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 400px;
+  align-items:center;
+  padding:7rem 6vw 4rem;
+  gap:5rem;
+  position:relative;overflow:hidden;
+}
+.hero-line{
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  background:linear-gradient(90deg,rgba(201,168,76,0.03) 1px,transparent 1px),linear-gradient(rgba(201,168,76,0.03) 1px,transparent 1px);
+  background-size:60px 60px;pointer-events:none;
+}
+.hero-glow{position:absolute;top:-300px;right:-100px;width:700px;height:700px;background:radial-gradient(circle,rgba(201,168,76,0.07) 0%,transparent 65%);pointer-events:none}
+.hero-left{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:0.75rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1.8rem}
+.eyebrow::before{content:'';width:30px;height:1px;background:var(--gold)}
+h1{font-family:'Playfair Display',serif;font-size:clamp(3.4rem,6vw,5.2rem);font-weight:900;line-height:1.02;letter-spacing:-0.03em;margin-bottom:1.6rem}
+h1 span{display:block;color:var(--gold)}
+.hero-desc{font-size:1.05rem;font-weight:300;color:var(--muted);max-width:480px;line-height:1.8;margin-bottom:2.5rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.btn-gold{display:inline-flex;align-items:center;gap:8px;padding:0.85rem 2rem;background:var(--gold);color:#08090d;border:none;border-radius:4px;font-size:0.85rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background 0.2s,transform 0.2s}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:0.85rem 2rem;background:transparent;color:var(--text);border:1px solid var(--border2);border-radius:4px;font-size:0.85rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:border-color 0.2s,background 0.2s,transform 0.2s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+
+.profile-card{position:relative;z-index:1;background:var(--card);border:1px solid var(--border2);border-radius:12px;overflow:hidden}
+.profile-photo-wrapper{
+  width:100%;aspect-ratio:1/1;
+  background:var(--card2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.profile-photo-wrapper img{width:100%;height:100%;object-fit:cover;display:block}
+.profile-photo-placeholder{display:flex;flex-direction:column;align-items:center;gap:1rem;color:var(--muted)}
+.photo-icon{width:80px;height:80px;border-radius:50%;border:2px dashed rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;font-size:2rem;background:var(--faint)}
+.photo-label{font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:600}
+.photo-sublabel{font-size:0.72rem;color:rgba(122,122,144,0.6);text-align:center;padding:0 1rem}
+.photo-corner{position:absolute;width:20px;height:20px;border-color:var(--gold);border-style:solid;opacity:0.5}
+.photo-corner.tl{top:12px;left:12px;border-width:2px 0 0 2px}
+.photo-corner.tr{top:12px;right:12px;border-width:2px 2px 0 0}
+.photo-corner.bl{bottom:12px;left:12px;border-width:0 0 2px 2px}
+.photo-corner.br{bottom:12px;right:12px;border-width:0 2px 2px 0}
+.profile-info{padding:1.5rem}
+.profile-name{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;margin-bottom:0.3rem}
+.profile-role{font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.profile-meta{display:flex;flex-direction:column;gap:0.5rem;border-top:1px solid var(--border);padding-top:1rem}
+.meta-row{display:flex;align-items:center;gap:10px;font-size:0.82rem;color:var(--muted)}
+.meta-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.status-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,200,100,0.08);border:1px solid rgba(0,200,100,0.2);border-radius:100px;padding:0.3rem 0.8rem;font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#4ade80;margin-top:0.75rem}
+.status-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+
+section{padding:6rem 6vw}
+.sec-eyebrow{font-size:0.72rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem;display:flex;align-items:center;gap:10px}
+.sec-eyebrow::after{content:'';flex:1;height:1px;background:var(--border2);max-width:60px}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:900;letter-spacing:-0.02em;line-height:1.1;margin-bottom:1rem}
+.rule{width:100%;height:1px;background:var(--border);margin:0}
+
+#about{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.about-body p{color:var(--muted);font-size:1rem;font-weight:300;line-height:1.85;margin-bottom:1.1rem}
+.about-body strong{color:var(--text);font-weight:600}
+.skills-section{margin-top:2rem}
+.skills-heading{font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.skills-grid{display:flex;flex-wrap:wrap;gap:0.6rem}
+.skill-pill{font-size:0.78rem;font-weight:600;padding:0.4rem 1rem;border-radius:3px;background:var(--faint2);border:1px solid rgba(201,168,76,0.2);color:var(--gold2);letter-spacing:0.03em}
+
+.timeline{display:flex;flex-direction:column;gap:0;position:relative}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--gold),transparent)}
+.timeline-item{padding-left:1.8rem;padding-bottom:2.2rem;position:relative}
+.timeline-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:-5px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,0.15)}
+.tl-year{font-size:0.72rem;font-weight:700;letter-spacing:0.1em;color:var(--gold);text-transform:uppercase;margin-bottom:0.3rem}
+.tl-title{font-weight:700;font-size:1rem;margin-bottom:0.25rem}
+.tl-sub{font-size:0.85rem;color:var(--muted);font-weight:300}
+
+#projects .projects-top{margin-bottom:3rem}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:2.2rem;position:relative;overflow:hidden;transition:border-color 0.3s,transform 0.3s;cursor:default}
+.proj-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:left;transition:transform 0.4s}
+.proj-card:hover{border-color:rgba(201,168,76,0.3);transform:translateY(-6px)}
+.proj-card:hover::after{transform:scaleX(1)}
+.proj-num{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;color:rgba(201,168,76,0.08);line-height:1;margin-bottom:0.5rem}
+.proj-title{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;margin-bottom:0.6rem}
+.proj-desc{color:var(--muted);font-size:0.88rem;font-weight:300;line-height:1.75;margin-bottom:1.4rem}
+.proj-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.4rem}
+.ptag{font-size:0.72rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:0.28rem 0.75rem;border-radius:3px;background:var(--faint);border:1px solid rgba(201,168,76,0.15);color:var(--gold)}
+.proj-link{display:inline-flex;align-items:center;gap:6px;color:var(--text);font-size:0.82rem;font-weight:600;text-decoration:none;letter-spacing:0.05em;text-transform:uppercase;border-bottom:1px solid var(--border2);padding-bottom:2px;transition:color 0.2s,border-color 0.2s}
+.proj-link:hover{color:var(--gold);border-color:var(--gold)}
+
+#contact{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.contact-left p{color:var(--muted);font-weight:300;font-size:1rem;line-height:1.8;margin-bottom:2rem}
+.contact-links{display:flex;flex-direction:column;gap:0.8rem}
+.contact-link{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:var(--card);border:1px solid var(--border);border-radius:8px;text-decoration:none;color:var(--text);transition:border-color 0.2s,background 0.2s,transform 0.2s}
+.contact-link:hover{border-color:rgba(201,168,76,0.35);background:var(--faint);transform:translateX(4px)}
+.link-icon{width:38px;height:38px;border-radius:6px;background:var(--faint2);border:1px solid rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;font-weight:700}
+.link-type{font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:1px}
+.link-val{font-size:0.88rem;font-weight:500;color:var(--muted)}
+.quote-block{border-left:2px solid var(--gold);padding:2rem 2rem 2rem 2.5rem;background:var(--card);border-radius:0 10px 10px 0}
+.quote-text{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;line-height:1.4;margin-bottom:1rem;color:var(--text)}
+.quote-sub{font-size:0.85rem;color:var(--muted);font-weight:300;margin-bottom:2rem}
+.available-card{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:1.2rem;display:flex;align-items:center;gap:1rem}
+.avail-dot{width:10px;height:10px;border-radius:50%;background:#4ade80;animation:pulse 2s ease infinite;flex-shrink:0}
+.avail-text{font-size:0.85rem;font-weight:600}
+.avail-sub{font-size:0.75rem;color:var(--muted)}
+
+footer{padding:2rem 6vw;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--muted);flex-wrap:wrap;gap:1rem}
+.footer-logo{font-family:'Playfair Display',serif;font-weight:900;color:var(--text);font-size:1rem}
+.footer-logo em{color:var(--gold);font-style:normal}
+
+@media(max-width:900px){
+  #hero{grid-template-columns:1fr;gap:3rem}
+  .profile-card{max-width:380px;margin:0 auto}
+  #about{grid-template-columns:1fr;gap:3rem}
+  #contact{grid-template-columns:1fr;gap:3rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">MRL<em>.</em></a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-line"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-left">
+    <div class="eyebrow">Computer Science &amp; Engineering</div>
+    <h1>
+      Mahir Rashid
+      <span>Labib</span>
+    </h1>
+    <p class="hero-desc">
+      Third-year CSE student with a passion for building purposeful software. I turn complex problems into clean, elegant code — and I'm always learning something new.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-gold">View My Work</a>
+      <a href="#contact" class="btn-ghost">Get In Touch</a>
+    </div>
+  </div>
+
+  <!-- PROFILE CARD — replace placeholder with your photo -->
+  <div class="profile-card">
+    <div class="profile-photo-wrapper">
+      <img src="mahir.jpeg" alt="Mahir Rashid Labib">
+      <div class="photo-corner tl"></div>
+      <div class="photo-corner tr"></div>
+      <div class="photo-corner bl"></div>
+      <div class="photo-corner br"></div>
+    </div>
+    <div class="profile-info">
+      <div class="profile-name">Mahir Rashid Labib</div>
+      <div class="profile-role">CSE Student · Developer</div>
+      <div class="profile-meta">
+        <div class="meta-row"><div class="meta-dot"></div>3rd Year, CSE</div>
+        <div class="meta-row"><div class="meta-dot"></div>Bangladesh</div>
+        <div class="meta-row"><div class="meta-dot"></div><a href="https://github.com/labibayon" target="_blank" style="color:var(--gold);text-decoration:none">github.com/labibayon</a></div>
+      </div>
+      <div class="status-badge"><div class="status-dot"></div>Open to Opportunities</div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-body">
+    <div class="sec-eyebrow">About</div>
+    <h2 class="sec-title">Driven by curiosity,<br>defined by code.</h2>
+    <p>I'm <strong>Mahir Rashid Labib</strong>, a third-year Computer Science &amp; Engineering student who genuinely loves what he studies. For me, programming isn't just coursework — it's a craft I'm constantly refining.</p>
+    <p>I believe great software lives at the intersection of <strong>rigorous thinking and creative problem-solving</strong>. Whether I'm designing a system or debugging tricky logic, I approach every challenge with patience and precision.</p>
+    <p>I'm actively building projects, strengthening my fundamentals, and seeking opportunities where I can contribute, grow, and make a real impact.</p>
+    <div class="skills-section">
+      <div class="skills-heading">Technical Skills</div>
+      <div class="skills-grid">
+        <span class="skill-pill">C++</span>
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">Java</span>
+        <span class="skill-pill">OOP</span>
+        <span class="skill-pill">Data Structures</span>
+        <span class="skill-pill">Algorithms</span>
+        <span class="skill-pill">HTML / CSS</span>
+        <span class="skill-pill">Git &amp; GitHub</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-right">
+    <div class="sec-eyebrow">Journey</div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">Present</div>
+        <div class="tl-title">3rd Year — CSE</div>
+        <div class="tl-sub">Deepening expertise in algorithms, systems, and software engineering. Actively building real-world projects.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">Earlier</div>
+        <div class="tl-title">Core CS Fundamentals</div>
+        <div class="tl-sub">Mastered OOP, data structures, and problem-solving. Built first major academic project — Store Management System.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">Beginning</div>
+        <div class="tl-title">Started University</div>
+        <div class="tl-sub">Enrolled in Computer Science &amp; Engineering. Fell in love with programming from day one.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projects-top">
+    <div class="sec-eyebrow">Projects</div>
+    <h2 class="sec-title">Things I have built.</h2>
+  </div>
+  <div class="projects-grid">
+
+    <div class="proj-card">
+      <div class="proj-num">01</div>
+      <div class="proj-title">Store Management System</div>
+      <p class="proj-desc">An OOP-based store management application built as a final academic project. Handles inventory, billing, and customer data using core object-oriented design principles.</p>
+      <div class="proj-tags"><span class="ptag">C++ / Java</span><span class="ptag">OOP</span><span class="ptag">Academic</span></div>
+      <a href="https://github.com/labibayon/storemanagment-system-" target="_blank" class="proj-link">View on GitHub →</a>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">02</div>
+      <div class="proj-title">Your Project Title</div>
+      <p class="proj-desc">Describe your project here — what it does, what problem it solves, and what you learned building it. Make it compelling for recruiters and collaborators.</p>
+      <div class="proj-tags"><span class="ptag">Technology</span><span class="ptag">Stack</span></div>
+      <a href="#" class="proj-link">View Project →</a>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">03</div>
+      <div class="proj-title">Your Project Title</div>
+      <p class="proj-desc">Describe your project here — what it does, what problem it solves, and what you learned building it. Make it compelling for recruiters and collaborators.</p>
+      <div class="proj-tags"><span class="ptag">Technology</span><span class="ptag">Stack</span></div>
+      <a href="#" class="proj-link">View Project →</a>
+    </div>
+
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left">
+    <div class="sec-eyebrow">Contact</div>
+    <h2 class="sec-title">Let's build something together.</h2>
+    <p>Whether you're a recruiter, collaborator, or fellow developer — I'd love to connect. My inbox is always open.</p>
+    <div class="contact-links">
+      <a href="mailto:mahirayon912@gmail.com" class="contact-link">
+        <div class="link-icon">✉</div>
+        <div><div class="link-type">Email</div><div class="link-val">mahirayon912@gmail.com</div></div>
+      </a>
+      <a href="https://github.com/labibayon" target="_blank" class="contact-link">
+        <div class="link-icon" style="font-size:0.8rem">GH</div>
+        <div><div class="link-type">GitHub</div><div class="link-val">github.com/labibayon</div></div>
+      </a>
+      <a href="#" class="contact-link">
+        <div class="link-icon" style="font-size:0.75rem;font-weight:700">in</div>
+        <div><div class="link-type">LinkedIn</div><div class="link-val">https://www.linkedin.com/in/mahir-ayon-0a98b13ab/</div></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="contact-right">
+    <div class="quote-block">
+      <div class="quote-text">"The best way to predict the future is to build it."</div>
+      <div class="quote-sub">This is what drives me — one project at a time.</div>
+      <div class="available-card">
+        <div class="avail-dot"></div>
+        <div>
+          <div class="avail-text">Currently Available</div>
+          <div class="avail-sub">Internships · Collaborations · Freelance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">MRL<em>.</em></div>
+  <div>© 2025 Mahir Rashid Labib — Built with precision &amp; purpose.</div>
+</footer>
+
+</body>
+</html>
